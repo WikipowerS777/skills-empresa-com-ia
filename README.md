@@ -2,7 +2,7 @@
 
 Uma skill é um conjunto de instruções que ensina o Claude a fazer uma tarefa específica do jeito certo, sempre igual. Você instala uma vez e passa a pedir em português, sem programar.
 
-Existem muitas skills públicas. Estas cinco são as que mais fazem diferença para quem quer tocar uma empresa com IA: achar o que falta, lembrar do que já foi feito, apresentar, gravar e editar.
+Existem muitas skills públicas. Estas cinco são as que mais fazem diferença para quem quer tocar uma empresa com IA: achar a skill certa, fazer o Claude planejar antes de agir, lembrar do que já foi feito, cuidar do visual das suas páginas e melhorar as próprias skills com o uso.
 
 Todas são gratuitas para instalar. Onde há custo ou ressalva, está dito abaixo.
 
@@ -26,7 +26,25 @@ Ou cole no Claude Code: "Instale a skill find-skills do repositório https://git
 
 ---
 
-## 2. Claude-Mem
+## 2. Superpowers
+
+**O que faz pela sua empresa:** muda o jeito do Claude trabalhar. Em vez de sair fazendo, ele primeiro pergunta o que você quer de verdade, mostra o plano em pedaços curtos para você aprovar e só então executa, revisando o próprio trabalho no caminho. É um método de desenvolvimento de software, feito para quem constrói sites, sistemas e automações com o Claude Code.
+
+**Link oficial:** https://github.com/obra/superpowers
+
+**Como instalar:** dentro do Claude Code, rode:
+
+```
+/plugin install superpowers@claude-plugins-official
+```
+
+As skills ativam sozinhas quando você começa a construir algo. Reinicie o Claude Code depois.
+
+**Custo e ressalvas:** gratuita, licença MIT. Ela deixa o Claude mais lento e mais cuidadoso de propósito: faz perguntas e pede aprovação antes de executar. O projeto tem uma coleta anônima mínima, que só envia a versão instalada e aparece numa tela opcional do recurso de brainstorming; desliga com a variável de ambiente `SUPERPOWERS_DISABLE_TELEMETRY`. Os autores também oferecem suporte comercial para empresas, opcional.
+
+---
+
+## 3. Claude-Mem
 
 **O que faz pela sua empresa:** dá memória ao Claude entre conversas. Ele registra o que foi feito em cada sessão e traz o contexto relevante de volta na próxima, então você para de repetir quem é sua empresa e o que já decidiu.
 
@@ -51,52 +69,46 @@ Reinicie o Claude Code depois.
 
 ---
 
-## 3. Frontend Slides
+## 4. Impeccable
 
-**O que faz pela sua empresa:** cria apresentações bonitas em página web (um único arquivo HTML) a partir de uma conversa, ou converte um PowerPoint. Serve para proposta, pitch e treinamento, sem depender de designer.
+**O que faz pela sua empresa:** dá ao Claude vocabulário e critério de design. Você pede "mais ousado", "mais limpo" ou "revise o design", e ele aplica um roteiro pronto para aquele ajuste. Também tem um revisor que avalia usabilidade e acessibilidade e um detector de 62 regras que aponta os vícios clássicos de página feita por IA (mesma fonte para tudo, degradê roxo, cartão dentro de cartão). Funciona melhor em páginas que já existem: você aponta o que quer melhorar e vai refinando.
 
-**Link oficial:** https://github.com/zarazhangrui/frontend-slides
+**Link oficial:** https://github.com/pbakaus/impeccable
 
-**Como instalar:** no Claude Code, um comando por vez:
+**Como instalar:** num terminal com Node.js, na pasta do seu projeto, rode:
 
 ```
-/plugin marketplace add https://github.com/zarazhangrui/frontend-slides
-/plugin install frontend-slides@frontend-slides
+npx impeccable install
 ```
 
-Depois use `/frontend-slides:frontend-slides`.
+Reinicie o Claude Code e rode `/impeccable init` uma vez por projeto. O instalador também oferece uma verificação automática de design; vale aceitar. Pelo Claude Code dá para instalar assim: `/plugin marketplace add pbakaus/impeccable`.
 
-**Custo e ressalvas:** gratuita, licença MIT. Exportar para PDF usa Node.js e instala uma ferramenta de captura de tela automaticamente. Animações não vão para o PDF.
+**Custo e ressalvas:** gratuita, licença Apache 2.0. O instalador pergunta se você aceita telemetria anônima (quais direções de design foram mostradas e escolhidas, sem seu código nem nome de projeto); dá para recusar ou desligar com `npx impeccable telemetry off`. Sem telemetria, ele não busca as direções de design do catálogo online. Ajuda a evitar o "jeito de IA", mas não substitui o olhar de um designer.
 
 ---
 
-## 4. HyperFrames
+## 5. Task Observer
 
-**O que faz pela sua empresa:** o Claude monta vídeos a partir de uma descrição: vídeo de lançamento, explicativo, legendas, gráficos, formato vertical. Você ajusta pedindo em português ("título maior", "corte mais rápido").
+**O que faz pela sua empresa:** acompanha as suas sessões de trabalho com o Claude e percebe quando você corrige o resultado, repete uma tarefa ou falta uma skill. Com isso, sugere melhorias nas skills que você já tem e propõe skills novas, sempre com a evidência de cada sugestão. Nada muda sem a sua aprovação: ele não altera suas skills sozinho.
 
-**Link oficial:** https://github.com/heygen-com/hyperframes (feito pela HeyGen)
+**Link oficial:** https://github.com/rebelytics/one-skill-to-rule-them-all (a skill fica na pasta `skills/task-observer`)
 
-**Como instalar:** num terminal, rode:
+**Como instalar:** num terminal com Node.js instalado, rode:
 
 ```
-npx skills add heygen-com/hyperframes
+npx skills@1.8.1 add rebelytics/one-skill-to-rule-them-all --skill task-observer
 ```
 
-Ou cole no Claude Code: "Instale as skills do repositório https://github.com/heygen-com/hyperframes". Também existe um aplicativo gratuito para Mac, Windows e Linux, com link no repositório.
+Ou, dentro do Claude Code, um comando por vez:
 
-**Custo e ressalvas:** o framework é gratuito, licença Apache 2.0. O aplicativo Studio tem plano gratuito e um plano Pro pago, que inclui modelos de vídeo, imagem, voz e música. Exige Node.js 22.19 ou superior.
+```
+/plugin marketplace add rebelytics/one-skill-to-rule-them-all
+/plugin install task-observer@one-skill-to-rule-them-all
+```
 
----
+Instalar não basta para ela funcionar: é preciso ativar, colando no seu `CLAUDE.md` o bloco de ativação descrito no repositório (arquivo `references/environments.md`) e, no Claude Code, ligando o gancho de início de sessão. Peça ao próprio Claude para ler o repositório e fazer isso com você.
 
-## 5. Video Use
-
-**O que faz pela sua empresa:** edita o vídeo bruto por conversa. Corta pausas e vícios de fala, ajusta cor, coloca legenda e devolve o arquivo final. Bom para quem grava conteúdo e não tem editor.
-
-**Link oficial:** https://github.com/browser-use/video-use
-
-**Como instalar:** cole no Claude Code: "Configure para mim https://github.com/browser-use/video-use. Leia o install.md primeiro." O próprio Claude faz a instalação e pede a chave quando precisar.
-
-**Custo e ressalvas:** gratuita, licença MIT. Precisa do programa ffmpeg e de uma chave de API da ElevenLabs para transcrever o áudio. A ElevenLabs cobra pelo uso conforme o plano da conta, então confira os preços dela antes. Guarde a chave só no seu computador e nunca a publique.
+**Custo e ressalvas:** gratuita, licença CC BY 4.0 (exige dar crédito ao autor). Usa cerca de 10 mil tokens do seu limite em toda sessão. O próprio autor avisa que ela rende mais quando você já tem várias skills; com poucas, a memória do próprio Claude pode bastar. Em uso normal, não acessa a internet.
 
 ---
 
@@ -105,12 +117,12 @@ Ou cole no Claude Code: "Instale as skills do repositório https://github.com/he
 Cada skill pertence aos seus autores e mantenedores. Este repositório não contém código deles, só links e instruções de instalação. Vá aos originais para documentação completa, atualizações e para apoiar os projetos:
 
 - Find Skills: https://github.com/vercel-labs/skills
+- Superpowers: https://github.com/obra/superpowers
 - Claude-Mem: https://github.com/thedotmack/claude-mem
-- Frontend Slides: https://github.com/zarazhangrui/frontend-slides
-- HyperFrames: https://github.com/heygen-com/hyperframes
-- Video Use: https://github.com/browser-use/video-use
+- Impeccable: https://github.com/pbakaus/impeccable
+- Task Observer: https://github.com/rebelytics/one-skill-to-rule-them-all
 
-Preços, comandos e requisitos mudam. Se algo não funcionar como descrito, vale a documentação do projeto original.
+Preços, comandos e requisitos mudam. Se algo não funcionar como descrito, vale a documentação do projeto original. Skills de terceiros executam instruções no seu computador: leia o que o Claude for instalar antes de aceitar.
 
 ---
 
